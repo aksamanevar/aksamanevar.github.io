@@ -119,11 +119,11 @@ h2{font-size:clamp(26px,6vw,32px);font-weight:800}
 .sekme[aria-pressed=true] .say{background:var(--zemin);color:var(--yazi)}
 .liste-bas{font-size:22px;font-weight:800;margin:18px 0 8px;color:var(--yazi)}
 .liste-bas.hemen{color:var(--zeytin)}
-.liste{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:minmax(0,1fr);gap:10px}
-.yemek{width:100%;display:grid;grid-template-columns:96px minmax(0,1fr);gap:12px;align-items:center;text-align:left;
-  padding:8px;border-radius:18px;border:2px solid var(--golge);background:var(--zemin)}
+.liste{list-style:none;margin:0 -4px;padding:0;display:grid;grid-template-columns:minmax(0,1fr);gap:10px}
+.yemek{width:100%;display:grid;grid-template-columns:110px minmax(0,1fr);gap:10px;align-items:center;text-align:left;
+  padding:6px;border-radius:18px;border:2px solid var(--golge);background:var(--zemin)}
 .yemek:hover{border-color:var(--vurgu)}
-.yemek img{width:96px;height:72px;object-fit:cover;border-radius:12px;background:var(--golge)}
+.yemek img{width:110px;height:83px;object-fit:cover;border-radius:12px;background:var(--golge)}
 .yemek-ad{font-family:var(--f-baslik);font-weight:700;font-size:21px;line-height:1.2;display:block}
 .yemek-bilgi{display:block;font-size:16px;color:var(--yazi-2)}
 .yemek-durum{display:block;font-size:17px;font-weight:700;margin-top:2px}
@@ -308,16 +308,30 @@ var VERI = JSON.parse(document.getElementById("veri").textContent);
   VERI.tarifler.forEach(function (t) { TARIF[t.id] = t; });
   var TUM_MALZ = new Set();
   VERI.gruplar.forEach(function (g) { g.malzemeler.forEach(function (m) { TUM_MALZ.add(m.ad); }); });
+function gunAdi(d) {
+    function iki(n) { return (n < 10 ? "0" : "") + n; }
+    return d.getFullYear() + "-" + iki(d.getMonth() + 1) + "-" + iki(d.getDate());
+  }
+  function kayitSecimi(ham, bugun) {
+    try {
+      var k = JSON.parse(ham || "null");
+      if (k && !Array.isArray(k) && k.gun === bugun && Array.isArray(k.secim)) {
+        return k.secim.filter(function (a) { return typeof a === "string"; });
+      }
+    } catch (e) {  }
+    return [];
+  }
 var ANAHTAR = "bugun-ne-yapayim:secim";
   var secili = new Set();
   var aktifTur = "Hepsi";
   var sonAcan = null;
+  var secimGunu = gunAdi(new Date());
 try {
-    var kayit = JSON.parse(window.localStorage.getItem(ANAHTAR) || "[]");
-    if (Array.isArray(kayit)) kayit.forEach(function (a) { if (TUM_MALZ.has(a)) secili.add(a); });
+    kayitSecimi(window.localStorage.getItem(ANAHTAR), secimGunu).forEach(function (a) { if (TUM_MALZ.has(a)) secili.add(a); });
   } catch (e) {  }
   function kaydet() {
-    try { window.localStorage.setItem(ANAHTAR, JSON.stringify(Array.from(secili))); } catch (e) {  }
+    secimGunu = gunAdi(new Date());
+    try { window.localStorage.setItem(ANAHTAR, JSON.stringify({ gun: secimGunu, secim: Array.from(secili) })); } catch (e) {  }
   }
 var grupKutu = document.getElementById("gruplar");
   var dugmeler = [];
@@ -341,7 +355,7 @@ VERI.gruplar.forEach(function (g, gi) {
     ic.id = "grup-ic-" + gi;
     ac.setAttribute("aria-controls", ic.id);
     function ayarla(acik) { ac.setAttribute("aria-expanded", acik ? "true" : "false"); ic.hidden = !acik; }
-    ayarla(gi === 0);
+ayarla(false);
     ac.addEventListener("click", function () { ayarla(ic.hidden); });
     var toplu = el("button", "dugme-ince", "Hepsini seç");
     toplu.type = "button";
@@ -408,7 +422,7 @@ function yemekSatiri(s) {
     var b = el("button", "yemek");
     b.type = "button";
     var img = el("img");
-    img.src = t.img; img.alt = ""; img.width = 96; img.height = 72; img.loading = "lazy"; img.decoding = "async";
+    img.src = t.img; img.alt = ""; img.width = 110; img.height = 83; img.loading = "lazy"; img.decoding = "async";
     var yazi = el("span");
     yazi.appendChild(el("span", "yemek-ad", t.ad));
     yazi.appendChild(el("span", "yemek-bilgi", t.tur + (t.sure ? " · " + t.sure + " dk" : "")));
@@ -589,6 +603,23 @@ function degisti() {
     malzemeGuncelle();
     sonuclariCiz();
   }
+function gunDegistiyse(gruplariKapat) {
+    var bugun = gunAdi(new Date());
+    if (bugun === secimGunu) return;
+    secimGunu = bugun;
+    secili.clear();
+    aktifTur = "Hepsi";
+    if (gruplariKapat !== false) {
+      grupBilgi.forEach(function (g) { g.ayarla(false); });
+      if (kart.hasAttribute("open")) kartKapat();
+    }
+    degisti();
+  }
+  document.addEventListener("visibilitychange", function () { if (!document.hidden) gunDegistiyse(true); });
+  window.addEventListener("pageshow", function () { gunDegistiyse(true); });
+  window.addEventListener("focus", function () { gunDegistiyse(true); });
+  document.addEventListener("pointerdown", function () { gunDegistiyse(false); }, true);
+  document.addEventListener("keydown", function () { gunDegistiyse(false); }, true);
 malzemeGuncelle();
   sonuclariCiz();
 }
