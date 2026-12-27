@@ -26,14 +26,16 @@
 </head>
 <body>
 <div class="sar">
-  <nav class="gez" aria-label="Sayfalar"><div class="gez-ic"><a href="../../">Ana sayfa</a><a href="../../tarifler/">Bütün tarifler</a><a href="#iletisim">İletişim</a></div></nav>
+  <nav class="gez" aria-label="Sayfalar"><div class="gez-ic"><a href="../../">Ana sayfa</a><a href="../../tarifler/">Bütün tarifler</a><a href="../../ozel-tarifler/">Özel tarifler</a><a href="#iletisim">İletişim</a></div></nav>
   <header class="ust"><p class="marka"><a href="../../">Akşama Ne Var?™</a></p></header>
   <main class="dar">
     <p class="yol"><a href="../../tarifler/">Bütün tarifler</a> › Yan yemekler</p>
     <article class="panel tarif">
       <h1>Ramazan Pidesi Tarifi</h1>
       <p class="kart-bilgi">Yan yemek · 120 dk · 4 kişilik</p>
+      <p class="oz-rozet r-populer-tarif" data-gun="2027-02-06T20:30" hidden><a href="../../ozel-tarifler/#populer-tarif">Özel tarif · Popüler Tarif</a></p>
       <img class="kart-gorsel" src="../../img/ramazan-pidesi.jpg" alt="Ramazan Pidesi" width="640" height="478">
+      <a class="dugme-buyuk ince oz-video" href="https://www.instagram.com/aksama.ne.var/reels/" rel="noopener" data-gun="2027-02-06T20:30" hidden>Videoyu izle</a>
       <h2>Malzemeler</h2>
       <ul class="malz-liste">
         <li class="var"><span class="isaret" aria-hidden="true">•</span><span>4 bardak un</span></li>
@@ -67,12 +69,28 @@
   </main>
   <footer class="alt">
     <a class="takip" href="https://www.instagram.com/aksama.ne.var/" rel="noopener">Instagram'da takip edin</a>
-    <p><a href="../../">Evdeki malzemeyle yemek bul</a> · <a href="../../tarifler/">Bütün tarifler</a></p>
+    <p><a href="../../">Evdeki malzemeyle yemek bul</a> · <a href="../../tarifler/">Bütün tarifler</a> · <a href="../../ozel-tarifler/">Özel tarifler</a></p>
     <p>Instagram: <a href="https://www.instagram.com/aksama.ne.var/" rel="noopener">@aksama.ne.var</a></p>
     <p id="iletisim">İletişim: <a href="mailto:info@kiaraworks.com">info@kiaraworks.com</a></p>
     <p>İzinsiz kopyalanamaz, başka sayfada yayımlanamaz.</p>
     <p>Yemek görselleri yapay zekâ ile hazırlanmıştır.</p>
   </footer>
 </div>
+<script>
+(function(){
+function her(s,f,k){Array.prototype.forEach.call((k||document).querySelectorAll(s),f)}
+function kur(){
+var an=new Date(Date.now()+108e5).toISOString().slice(0,16),ilk=true;
+her("[data-gun]",function(e){e.hidden=e.getAttribute("data-gun")>an});
+her("[data-bas]",function(e){if(!e.hidden){e.hidden=!ilk;ilk=false}});
+her("[data-ara]",function(e){var a=e.getAttribute("data-ara").split(" "),icinde=an>=a[0]&&an<a[1];e.hidden=(a[2]==="ara")!==icinde});
+her("[data-yer]",function(e){var y=e.getAttribute("data-yer"),b=document.getElementById(y),n=0;
+her("li",function(l){if(!l.hidden)n++},b);b.hidden=!n;
+if(n)e.setAttribute("href","#"+y);else e.removeAttribute("href");
+e.querySelector("i").textContent=n?n+" tarif":"Yakında"});
+}
+kur();document.addEventListener("visibilitychange",kur);window.addEventListener("pageshow",kur);
+})();
+</script>
 </body>
 </html>

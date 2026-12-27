@@ -26,14 +26,16 @@
 </head>
 <body>
 <div class="sar">
-  <nav class="gez" aria-label="Sayfalar"><div class="gez-ic"><a href="../../">Ana sayfa</a><a href="../../tarifler/">Bütün tarifler</a><a href="#iletisim">İletişim</a></div></nav>
+  <nav class="gez" aria-label="Sayfalar"><div class="gez-ic"><a href="../../">Ana sayfa</a><a href="../../tarifler/">Bütün tarifler</a><a href="../../ozel-tarifler/">Özel tarifler</a><a href="#iletisim">İletişim</a></div></nav>
   <header class="ust"><p class="marka"><a href="../../">Akşama Ne Var?™</a></p></header>
   <main class="dar">
     <p class="yol"><a href="../../tarifler/">Bütün tarifler</a> › Ana yemekler</p>
     <article class="panel tarif">
       <h1>Elbasan Tava Tarifi</h1>
       <p class="kart-bilgi">Ana yemek · 105 dk · 4 kişilik</p>
+      <p class="oz-rozet r-osmanli-sofrasi" data-gun="2027-01-09T20:30" hidden><a href="../../ozel-tarifler/#osmanli-sofrasi">Özel tarif · Osmanlı Sofrası</a></p>
       <img class="kart-gorsel" src="../../img/elbasan-tava.jpg" alt="Elbasan Tava" width="640" height="478">
+      <a class="dugme-buyuk ince oz-video" href="https://www.instagram.com/aksama.ne.var/reels/" rel="noopener" data-gun="2027-01-09T20:30" hidden>Videoyu izle</a>
       <h2>Malzemeler</h2>
       <ul class="malz-liste">
         <li class="var"><span class="isaret" aria-hidden="true">•</span><span>Yarım kilo kuzu kuşbaşı (dana da olur)</span></li>
@@ -53,6 +55,7 @@
         <li>Etin üstüne dökün; 180 derecede 30 dk kızartın.</li>
       </ol>
       <div class="puf"><b>Püf noktası</b><span>Et suyu ılık olsun; yoğurt kesilmez.</span></div>
+      <div class="oz-hikaye" data-gun="2027-01-09T20:30" hidden><h2>Hikâyesi</h2><p>Elbasan, Osmanlı&#x27;nın bir sancak şehriydi; bugün Arnavutluk&#x27;ta.</p><p>Yemek adını bu şehirden alıyor.</p><p>Arnavutlar aynı yemeğe tavë kosi, yani &quot;yoğurtlu tava&quot; diyor.</p><p class="oz-kaynak">Kaynak: Hürriyet Lezizz, Cumhuriyet, Balkan Araştırma Enstitüsü Dergisi</p></div>
     </article>
     <a class="dugme-buyuk" href="../../">Evdeki malzemeyle yemek bul</a>
     <h2 class="bolum">Benzer tarifler</h2>
@@ -65,12 +68,28 @@
   </main>
   <footer class="alt">
     <a class="takip" href="https://www.instagram.com/aksama.ne.var/" rel="noopener">Instagram'da takip edin</a>
-    <p><a href="../../">Evdeki malzemeyle yemek bul</a> · <a href="../../tarifler/">Bütün tarifler</a></p>
+    <p><a href="../../">Evdeki malzemeyle yemek bul</a> · <a href="../../tarifler/">Bütün tarifler</a> · <a href="../../ozel-tarifler/">Özel tarifler</a></p>
     <p>Instagram: <a href="https://www.instagram.com/aksama.ne.var/" rel="noopener">@aksama.ne.var</a></p>
     <p id="iletisim">İletişim: <a href="mailto:info@kiaraworks.com">info@kiaraworks.com</a></p>
     <p>İzinsiz kopyalanamaz, başka sayfada yayımlanamaz.</p>
     <p>Yemek görselleri yapay zekâ ile hazırlanmıştır.</p>
   </footer>
 </div>
+<script>
+(function(){
+function her(s,f,k){Array.prototype.forEach.call((k||document).querySelectorAll(s),f)}
+function kur(){
+var an=new Date(Date.now()+108e5).toISOString().slice(0,16),ilk=true;
+her("[data-gun]",function(e){e.hidden=e.getAttribute("data-gun")>an});
+her("[data-bas]",function(e){if(!e.hidden){e.hidden=!ilk;ilk=false}});
+her("[data-ara]",function(e){var a=e.getAttribute("data-ara").split(" "),icinde=an>=a[0]&&an<a[1];e.hidden=(a[2]==="ara")!==icinde});
+her("[data-yer]",function(e){var y=e.getAttribute("data-yer"),b=document.getElementById(y),n=0;
+her("li",function(l){if(!l.hidden)n++},b);b.hidden=!n;
+if(n)e.setAttribute("href","#"+y);else e.removeAttribute("href");
+e.querySelector("i").textContent=n?n+" tarif":"Yakında"});
+}
+kur();document.addEventListener("visibilitychange",kur);window.addEventListener("pageshow",kur);
+})();
+</script>
 </body>
 </html>

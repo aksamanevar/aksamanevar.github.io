@@ -74,9 +74,9 @@ html{scroll-padding-top:80px}
 .gez{position:sticky;top:0;z-index:4;background:var(--zemin);border-bottom:2px solid var(--golge);
   margin:0 calc(-1*max(16px,env(safe-area-inset-right))) 0 calc(-1*max(16px,env(safe-area-inset-left)));
   padding:max(8px,env(safe-area-inset-top)) max(16px,env(safe-area-inset-right)) 8px max(16px,env(safe-area-inset-left))}
-.gez-ic{display:grid;grid-template-columns:auto auto auto;gap:8px;max-width:560px;margin:0 auto}
-.gez-ic a{display:flex;align-items:center;justify-content:center;min-height:48px;padding:4px 10px;border-radius:999px;border:2px solid var(--vurgu-dolu);
-  background:var(--kart);color:var(--yazi);font-weight:800;font-size:18px;line-height:1.15;text-align:center;text-decoration:none;overflow-wrap:normal}
+.gez-ic{display:flex;flex-wrap:wrap;gap:6px;max-width:640px;margin:0 auto}
+.gez-ic a{flex:1 1 60px;flex-basis:min-content;display:flex;align-items:center;justify-content:center;min-height:48px;padding:4px 6px;border-radius:24px;border:2px solid var(--vurgu-dolu);
+  background:var(--kart);color:var(--yazi);font-weight:800;font-size:clamp(16px,4.4vw,18px);line-height:1.1;text-align:center;text-decoration:none;overflow-wrap:normal}
 .gez-ic a:hover{background:var(--safran-zemin)}
 .gez-ic a[aria-current]{background:var(--vurgu-dolu);color:var(--vurgu-ust)}
 .ust{padding:22px 0 8px;text-align:center}
@@ -219,7 +219,7 @@ body.kart-acik{overflow:hidden}
 </head>
 <body>
 <div class="sar">
-  <nav class="gez" aria-label="Sayfalar"><div class="gez-ic"><a href="#" aria-current="page">Ana sayfa</a><a href="https://aksamanevar.github.io/tarifler/">Bütün tarifler</a><a href="#iletisim">İletişim</a></div></nav>
+  <nav class="gez" aria-label="Sayfalar"><div class="gez-ic"><a href="#" aria-current="page">Ana sayfa</a><a href="https://aksamanevar.github.io/tarifler/">Bütün tarifler</a><a href="https://aksamanevar.github.io/ozel-tarifler/">Özel tarifler</a><a href="#iletisim">İletişim</a></div></nav>
   <header class="ust">
     <p class="marka">Akşama Ne Var?™</p>
     <h1>Bugün ne yemek yapayım?</h1>
@@ -251,7 +251,7 @@ body.kart-acik{overflow:hidden}
   </main>
 <footer class="alt">
     <a class="takip" href="https://www.instagram.com/aksama.ne.var/" rel="noopener">Instagram'da takip edin</a>
-    <p><a class="alt-bag" href="https://aksamanevar.github.io/tarifler/">Bütün tarifler</a></p>
+    <p><a class="alt-bag" href="https://aksamanevar.github.io/tarifler/">Bütün tarifler</a><a class="alt-bag" href="https://aksamanevar.github.io/ozel-tarifler/">Özel tarifler</a></p>
     <p>Tarifler Akşama Ne Var? listesinden. Instagram: @aksama.ne.var</p>
     <p id="iletisim">İletişim: <a class="alt-bag" href="mailto:info@kiaraworks.com">info@kiaraworks.com</a></p>
     <p>İzinsiz kopyalanamaz, başka sayfada yayımlanamaz.</p>
