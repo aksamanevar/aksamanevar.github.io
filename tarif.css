@@ -56,11 +56,20 @@ html{scroll-padding-top:80px}
   margin:0 calc(-1*max(16px,env(safe-area-inset-right))) 0 calc(-1*max(16px,env(safe-area-inset-left)));
   padding:max(8px,env(safe-area-inset-top)) max(16px,env(safe-area-inset-right)) 8px max(16px,env(safe-area-inset-left))}
 
-.gez-ic{display:flex;flex-wrap:wrap;gap:6px;max-width:640px;margin:0 auto}
-.gez-ic a{flex:1 1 60px;flex-basis:min-content;display:flex;align-items:center;justify-content:center;min-height:48px;padding:4px 6px;border-radius:24px;border:2px solid var(--vurgu-dolu);
+.gez-ic{position:relative;display:flex;flex-wrap:wrap;gap:6px;max-width:640px;margin:0 auto}
+.gez-ic>a{flex:3 1 60px;flex-basis:min-content;display:flex;align-items:center;justify-content:center;min-height:48px;padding:4px 6px;border-radius:24px;border:2px solid var(--vurgu-dolu);
   background:var(--kart);color:var(--yazi);font-weight:800;font-size:clamp(16px,4.4vw,18px);line-height:1.1;text-align:center;text-decoration:none;overflow-wrap:normal}
-.gez-ic a:hover{background:var(--safran-zemin)}
-.gez-ic a[aria-current]{background:var(--vurgu-dolu);color:var(--vurgu-ust)}
+.gez-ic>a:nth-child(2){flex-grow:5}
+.gez-ic>a.diger-ac{flex-grow:1;gap:6px}
+.gez-ic>a:hover{background:var(--safran-zemin)}
+.gez-ic>a[aria-current],.gez-ic>a.burada{background:var(--vurgu-dolu);color:var(--vurgu-ust)}
+.diger{position:absolute;top:calc(100% + 8px);left:0;right:0;max-height:calc(100vh - 90px);overflow:auto;padding:6px 14px;border-radius:22px;border:2px solid var(--vurgu-dolu);
+  background:var(--kart);box-shadow:0 10px 28px rgba(42,33,27,.28)}
+.diger a{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:56px;padding:8px 4px;color:var(--yazi);font-weight:800;font-size:20px;line-height:1.2;text-decoration:none}
+.diger a+a{border-top:2px solid var(--golge)}
+.diger a::after{content:"›";flex:none;font-size:26px;line-height:1;color:var(--vurgu)}
+.diger a[aria-current]{color:var(--vurgu-dolu)}
+.diger-acik body{cursor:pointer}   
 
 
 .ust{padding:22px 0 8px;text-align:center}

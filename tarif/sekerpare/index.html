@@ -26,7 +26,7 @@
 </head>
 <body>
 <div class="sar">
-  <nav class="gez" aria-label="Sayfalar"><div class="gez-ic"><a href="../../">Ana sayfa</a><a href="../../tarifler/">Bütün tarifler</a><a href="../../ozel-tarifler/">Özel tarifler</a><a href="#iletisim">İletişim</a></div></nav>
+  <nav class="gez" aria-label="Sayfalar"><div class="gez-ic"><a href="../../">Ana sayfa</a><a href="../../tarifler/">Bütün tarifler</a><a class="diger-ac" id="diger-ac" href="#iletisim" role="button" aria-expanded="false" aria-controls="diger">Diğer <span aria-hidden="true">▾</span></a><div class="diger" id="diger" hidden><a href="../../#menu">Bugünün menüsü</a><a href="../../ozel-tarifler/">Özel tarifler</a><a href="#iletisim">İletişim</a></div></div></nav>
   <header class="ust"><p class="marka"><a href="../../">Akşama Ne Var?™</a></p></header>
   <main class="dar">
     <p class="yol"><a href="../../tarifler/">Bütün tarifler</a> › Tatlılar</p>
@@ -74,5 +74,17 @@
     <p>Yemek görselleri yapay zekâ ile hazırlanmıştır.</p>
   </footer>
 </div>
+<script>
+  (function () {
+    var ac = document.getElementById("diger-ac"), ic = document.getElementById("diger"), gez = document.querySelector(".gez");
+    function ayarla(acik) { ic.hidden = !acik; ac.setAttribute("aria-expanded", acik ? "true" : "false"); document.documentElement.classList.toggle("diger-acik", acik); }
+    ac.addEventListener("click", function (e) { e.preventDefault(); ayarla(ic.hidden); });
+    ac.addEventListener("keydown", function (e) { if (e.key === " ") { e.preventDefault(); ayarla(ic.hidden); } });
+    gez.addEventListener("click", function (e) { if (!ac.contains(e.target)) ayarla(false); });
+    document.addEventListener("click", function (e) { if (!ic.hidden && !gez.contains(e.target)) { e.preventDefault(); e.stopPropagation(); ayarla(false); } }, true);
+    document.addEventListener("keydown", function (e) { if (e.key === "Escape" && !ic.hidden) { ayarla(false); ac.focus(); } });
+    window.addEventListener("pageshow", function () { ayarla(false); });
+  })();
+</script>
 </body>
 </html>
