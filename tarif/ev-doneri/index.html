@@ -94,6 +94,8 @@ function her(s,f,k){Array.prototype.forEach.call((k||document).querySelectorAll(
 function kur(){
 var an=new Date(Date.now()+108e5).toISOString().slice(0,16),ilk=true;
 her("[data-gun]",function(e){e.hidden=e.getAttribute("data-gun")>an});
+her("[data-once]",function(e){e.hidden=e.getAttribute("data-once")<=an});
+her("[data-sayac]",function(e){var n=0;her(".benzer li",function(l){if(!l.hidden)n++});e.textContent=n});
 her("[data-bas]",function(e){if(!e.hidden){e.hidden=!ilk;ilk=false}});
 her("[data-ara]",function(e){var a=e.getAttribute("data-ara").split(" "),icinde=an>=a[0]&&an<a[1];e.hidden=(a[2]==="ara")!==icinde});
 her("[data-yer]",function(e){var y=e.getAttribute("data-yer"),b=document.getElementById(y),n=0;
