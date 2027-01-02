@@ -180,7 +180,9 @@ h2{font-size:clamp(26px,6vw,32px);font-weight:800}
 .malz-giris{margin:-6px 0 0;font-size:18px;color:var(--yazi-2)}
 .ornekler{display:flex;flex-wrap:wrap;gap:8px}
 .ornek{min-height:48px;padding:8px 16px;border-radius:999px;border:0;background:var(--vurgu-dolu);color:var(--vurgu-ust);
-  font-weight:800;font-size:17px;line-height:1.2;text-align:left}
+  font-weight:800;font-size:calc(17px*var(--oran,1));line-height:1.2;text-align:left;white-space:nowrap;flex:none}
+.ornekler.dar .ornek{padding:8px 12px}
+.ornekler.sar .ornek{white-space:normal;flex:0 1 auto}
 .ornek:hover{filter:brightness(1.08)}
 .alt-cubuk{position:fixed;left:0;right:0;bottom:0;z-index:5;display:flex;justify-content:center;
   padding:8px max(16px,env(safe-area-inset-left)) calc(8px + env(safe-area-inset-bottom));
@@ -241,7 +243,7 @@ body.kart-acik{overflow:hidden}
     <section class="panel" aria-labelledby="malz-baslik">
       <div class="malz-ust">
         <h2 id="malz-baslik">Evde neler var?</h2>
-        <p class="malz-giris">Evinde olanlara dokun, yapabileceğin yemekler sıralansın.</p>
+        <p class="malz-giris">Evde olanlara dokun.</p>
         <div class="ornekler" id="ornekler" role="group" aria-label="Hazır denemeler"></div>
         <div class="secim-satir">
           <span class="secim-sayi" id="secim-sayi" aria-live="polite">Henüz seçim yok</span>
@@ -478,10 +480,12 @@ ayarla(false);
     grupKutu.appendChild(kutu);
     grupBilgi.push({ ad: g.grup, kutu: kutu, toplu: toplu, liste: liste, say: sayRozet, ayarla: ayarla });
   });
-var ornekKutu = document.getElementById("ornekler");
+var ornekKutu = document.getElementById("ornekler"), ornekler = [];
   VERI.ornekler.forEach(function (o) {
-    var b = el("button", "ornek", o.map(function (x, i) { return i ? trKucuk(x) : x; }).join(", "));
+    var b = el("button", "ornek"), tam = o.map(function (x, i) { return i ? trKucuk(x) : x; }).join(", ");
     b.type = "button";
+    b.setAttribute("aria-label", tam);
+    ornekler.push({ btn: b, tam: tam, kisa: tam.replace("Kırmızı", "Kır.") });
     b.addEventListener("click", function () {
       o.forEach(function (a) { secili.add(a); });
       degisti();
@@ -489,6 +493,24 @@ var ornekKutu = document.getElementById("ornekler");
     });
     ornekKutu.appendChild(b);
   });
+var ornekEn = 0;
+  function tekSatir() {
+    if (ornekKutu.hidden) return;
+    var en = ornekEn = ornekKutu.clientWidth;
+    function dene(kisa, dar, sar, oran) {
+      ornekler.forEach(function (o) { o.btn.textContent = kisa ? o.kisa : o.tam; });
+      ornekKutu.className = "ornekler" + (dar ? " dar" : "") + (sar ? " sar" : "");
+      ornekKutu.style.setProperty("--oran", oran);
+      return Math.max.apply(null, ornekler.map(function (o) { return o.btn.getBoundingClientRect().width; }));
+    }
+    if (dene(false, false, false, 1) <= en || dene(true, false, false, 1) <= en) return;
+    var genis = dene(true, true, false, 1), oran = Math.floor((en - 24) / (genis - 24) * 100) / 100;
+    if (oran >= 1) return;
+    if (parseFloat(getComputedStyle(ornekler[0].btn).fontSize) * oran < 16 || dene(true, true, false, oran) > en) dene(true, false, true, 1);
+  }
+  window.addEventListener("resize", function () { if (ornekKutu.clientWidth !== ornekEn) tekSatir(); });
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(tekSatir);
+if (window.ResizeObserver) new ResizeObserver(function () { requestAnimationFrame(tekSatir); }).observe(ornekler[0].btn);
 var secimSayi = document.getElementById("secim-sayi");
   var temizle = document.getElementById("temizle");
   temizle.addEventListener("click", function () { secili.clear(); yerindeTut(temizle, degisti); });
@@ -507,7 +529,9 @@ function malzemeGuncelle() {
     });
     var n = secili.size;
     secimSayi.textContent = n === 0 ? "Henüz seçim yok" : n + " malzeme seçili";
+    var gizliydi = ornekKutu.hidden;
     ornekKutu.hidden = n > 0;
+    if (!n && (gizliydi || !ornekEn)) tekSatir();
     temizle.disabled = n === 0;
   }
 var sekmeKutu = document.getElementById("sekmeler");
